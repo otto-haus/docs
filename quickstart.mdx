@@ -1,47 +1,71 @@
 ---
 title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+description: "Install otto and get the extension running."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+otto ships as a [Letta Code](https://github.com/letta-ai) extension plus a skill, with a
+local-first, file-backed runtime. This guide takes you from clone to a loaded extension.
 
 ## Prerequisites
 
-Before you begin, you must have:
+- [Bun](https://bun.sh) installed
+- [Letta Code](https://github.com/letta-ai) — otto runs as an extension inside it
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Install
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash
-    npm install your-package
+  <Step title="Clone and install">
+    ```sh
+    git clone https://github.com/otto-haus/otto.git
+    cd otto
+    bun install
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
-
-    ```bash
-    your-cli init
+  <Step title="Verify">
+    ```sh
+    bun run typecheck
+    bun test
+    bun run verify:v0
     ```
+
+    These scripts are cross-platform — no Bash or WSL required.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
-
-    ```bash
-    your-cli start
+  <Step title="Install the Letta Code extension">
+    ```sh
+    bun run install-extension
     ```
+
+    Then run `/reload` in Letta Code.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Optional: the desktop workspace
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+A web preview of otto Desktop:
+
+```sh
+bun run --cwd apps/desktop dev
+```
+
+<Note>
+  otto Desktop is a workspace over runtime readiness, chat, approvals, receipts, and
+  surfaces. v0.1 ships some panes and marks others "coming soon" — it never claims a
+  surface is live when it isn't.
+</Note>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Concepts" icon="book-open" href="/concepts">
+    Learn the primitives that make behavior compound.
+  </Card>
+  <Card title="See a real Charter" icon="file-lines" href="https://github.com/otto-haus/otto/tree/main/examples/example-charter">
+    A worked example of otto's operating-contract files on disk.
+  </Card>
+  <Card title="Contributing" icon="code-pull-request" href="https://github.com/otto-haus/otto/blob/main/CONTRIBUTING.md">
+    How to propose changes and add gates.
+  </Card>
+  <Card title="Full install notes" icon="book" href="https://github.com/otto-haus/otto/blob/main/docs/INSTALL.md">
+    Desktop, Electron, and environment variables.
+  </Card>
+</CardGroup>
